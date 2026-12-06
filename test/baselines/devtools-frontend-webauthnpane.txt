@@ -698,7 +698,7 @@ NewLine
 NewLine
 CssAtRule
 Whitespace
-Text
+VariableName
 Whitespace
 Punctuation
 NewLine

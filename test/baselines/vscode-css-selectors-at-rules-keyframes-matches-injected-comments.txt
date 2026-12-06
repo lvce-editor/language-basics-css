@@ -2,7 +2,7 @@ CssAtRule
 Comment
 Comment
 Comment
-Text
+VariableName
 Comment
 Comment
 NewLine

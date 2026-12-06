@@ -4,11 +4,16 @@ Function
 Punctuation
 CssPropertyValue
 Punctuation
+String
+Punctuation
+Punctuation
 Whitespace
 CssPropertyValue
 Whitespace
-CssPropertyValue
+KeywordOperator
 Whitespace
+Punctuation
+CssPropertyName
 Punctuation
 CssPropertyValue
 Punctuation

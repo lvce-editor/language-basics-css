@@ -1,5 +1,4 @@
 CssAtRule
-Punctuation
-Text
+CssPseudoSelector
 Punctuation
 Punctuation

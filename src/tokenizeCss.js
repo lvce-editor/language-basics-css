@@ -19,6 +19,8 @@ export const State = {
   InsideSingleQuoteString: 16,
   AfterFunctionNameInsideArguments: 17,
   AfterKeywordImport: 18,
+  AfterQueryName: 19,
+  InsideUrl: 20,
 }
 
 export const StateMap = {
@@ -57,6 +59,7 @@ export const TokenType = {
   KeywordImport: 892,
   CssSelectorClass: 893,
   CssPseudoSelector: 894,
+  KeywordOperator: 895,
 }
 
 export const TokenMap = {
@@ -85,6 +88,7 @@ export const TokenMap = {
   [TokenType.KeywordImport]: 'KeywordImport',
   [TokenType.CssSelectorClass]: 'CssSelectorClass',
   [TokenType.CssPseudoSelector]: 'CssPseudoSelector',
+  [TokenType.KeywordOperator]: 'KeywordOperator',
 }
 
 const RE_SELECTOR_ELEMENT = /^[a-zA-Z\d\->~_%\\\p{L}]+/u
@@ -116,8 +120,6 @@ const RE_SQUARE_CLOSE = /^\]/
 const RE_ATTRIBUTE_SELECTOR_CONTENT = /^[^\]]+/
 const RE_QUERY = /^@[a-zA-Z\w\-\d\_]+/
 const RE_STAR = /^\*/
-const RE_QUERY_NAME = /^[a-zA-Z\w\-\d\_]+/
-const RE_QUERY_CONTENT = /^[^\)]+/
 const RE_COMBINATOR = /^[\+\>\~]/
 const RE_FUNCTION = /^[a-zA-Z][a-zA-Z\-]+(?=\()/
 const RE_VARIABLE_NAME = /^\-\-[a-zA-Z\w\-\_]+/
@@ -131,6 +133,56 @@ const RE_ANYTHING_BUT_CURLY = /^[^\{\}]+/s
 const RE_PUNCTUATION = /^[\.:\(\)\+\&]/
 const RE_VERTICAL_LINE = /^\|/
 const RE_SLASH = /^\//
+const RE_QUERY_OPERATOR = /^(?:and|not|only|or)\b/i
+const RE_QUERY_IDENTIFIER = /^-?[a-zA-Z_][\w\-]*/
+const RE_QUERY_PROPERTY_NAME = /^-?-?[a-zA-Z_][\w\-]*(?=\s*:)/
+const RE_QUERY_PUNCTUATION = /^[<>=\/\*:\.]/
+const RE_NESTED_RULE = /^[^;{}]*\{/
+const RE_DECLARATION_END = /^[^;{}]*;/
+const RE_URL_FUNCTION = /^url(?=\()/i
+const RE_URL_CONTENT = /^[^\s)'"]+/
+const RE_DECLARATION_START = /^(?:--|[\w\-]+\s*:(?:\s|['"]|$))/
+const RE_NESTED_SELECTOR_START = /^(?:[\.#&>+~:\[]|[a-zA-Z][\w\-]*\s*,)/
+
+/**
+ * @param {string} name
+ */
+const getAtRuleState = (name) => {
+  switch (name.toLowerCase()) {
+    case '@font-face':
+    case '@-ms-viewport':
+    case '@-o-viewport':
+    case '@viewport':
+    case '@page':
+    case '@property':
+    case '@counter-style':
+    case '@font-palette-values':
+    case '@font-feature-values':
+    case '@view-transition':
+    case '@position-try':
+      return State.AfterQueryWithRules
+    case '@keyframes':
+    case '@-webkit-keyframes':
+    case '@-moz-keyframes':
+    case '@-o-keyframes':
+    case '@-ms-keyframes':
+    case '@layer':
+    case '@container':
+      return State.AfterQueryName
+    default:
+      return State.AfterQuery
+  }
+}
+
+/**
+ * @param {string} part
+ */
+const isNestedRuleStart = (part) => {
+  if (RE_DECLARATION_START.test(part) || RE_DECLARATION_END.test(part)) {
+    return false
+  }
+  return RE_NESTED_RULE.test(part) || RE_NESTED_SELECTOR_START.test(part)
+}
 
 export const initialLineState = {
   state: State.TopLevelContent,
@@ -158,7 +210,7 @@ export const tokenizeLine = (line, lineState) => {
   let tokens = []
   let token = TokenType.None
   let state = lineState.state
-  const stack = lineState.stack
+  const stack = [...lineState.stack]
   while (index < line.length) {
     const part = line.slice(index)
     switch (state) {
@@ -188,23 +240,12 @@ export const tokenizeLine = (line, lineState) => {
           token = TokenType.Punctuation
           state = State.InsideAttributeSelector
         } else if ((next = part.match(RE_QUERY))) {
-          switch (next[0].toLocaleLowerCase()) {
-            case '@font-face':
-            case '@-ms-viewport':
-            case '@-o-viewport':
-            case '@viewport':
-              token = TokenType.Query
-              state = State.AfterQueryWithRules
-              break
-            case '@import':
-              token = TokenType.KeywordImport
-              state = State.AfterKeywordImport
-              break
-            case '@keyframes':
-            default:
-              token = TokenType.Query
-              state = State.AfterQuery
-              break
+          if (next[0].toLowerCase() === '@import') {
+            token = TokenType.KeywordImport
+            state = State.AfterKeywordImport
+          } else {
+            token = TokenType.Query
+            state = getAtRuleState(next[0])
           }
         } else if ((next = part.match(RE_STAR))) {
           token = TokenType.CssSelector
@@ -215,6 +256,9 @@ export const tokenizeLine = (line, lineState) => {
         } else if ((next = part.match(RE_SEMICOLON))) {
           token = TokenType.Punctuation
           state = State.TopLevelContent
+        } else if ((next = part.match(RE_AMPERSAND))) {
+          token = TokenType.Punctuation
+          state = State.AfterSelector
         } else if ((next = part.match(RE_PUNCTUATION))) {
           token = TokenType.Punctuation
           state = State.TopLevelContent
@@ -291,13 +335,29 @@ export const tokenizeLine = (line, lineState) => {
         if ((next = part.match(RE_WHITESPACE))) {
           token = TokenType.Whitespace
           state = State.AfterQuery
-        } else if ((next = part.match(RE_QUERY_NAME))) {
-          token = TokenType.Text
+        } else if ((next = part.match(RE_QUERY_OPERATOR))) {
+          token = TokenType.KeywordOperator
+          state = State.AfterQuery
+        } else if ((next = part.match(RE_URL_FUNCTION))) {
+          token = TokenType.FuntionName
+          state = State.InsideUrl
+          stack.push(State.AfterQuery)
+        } else if ((next = part.match(RE_FUNCTION))) {
+          token = TokenType.FuntionName
+          state = State.AfterQuery
+        } else if ((next = part.match(RE_QUERY_IDENTIFIER))) {
+          token = TokenType.CssPropertyValue
+          state = State.AfterQuery
+        } else if ((next = part.match(RE_NUMERIC))) {
+          token = TokenType.Numeric
           state = State.AfterQuery
         } else if ((next = part.match(RE_CURLY_OPEN))) {
           token = TokenType.Punctuation
-          state = State.TopLevelContent
-          // stack.push(State.que )
+          if (stack.at(-1) === State.InsideSelector) {
+            state = State.InsideSelector
+          } else {
+            state = State.TopLevelContent
+          }
         } else if ((next = part.match(RE_ROUND_OPEN))) {
           token = TokenType.Punctuation
           state = State.InsideRound
@@ -309,9 +369,20 @@ export const tokenizeLine = (line, lineState) => {
           token = TokenType.Punctuation
           state = State.InsideDoubleQuoteString
           stack.push(State.AfterQuery)
+        } else if ((next = part.match(RE_SINGLE_QUOTE))) {
+          token = TokenType.Punctuation
+          state = State.InsideSingleQuoteString
+          stack.push(State.AfterQuery)
         } else if ((next = part.match(RE_SEMICOLON))) {
           token = TokenType.Punctuation
           state = stack.pop() || State.TopLevelContent
+        } else if ((next = part.match(RE_BLOCK_COMMENT_START))) {
+          stack.push(state)
+          token = TokenType.Comment
+          state = State.InsideBlockComment
+        } else if ((next = part.match(RE_QUERY_PUNCTUATION))) {
+          token = TokenType.Punctuation
+          state = State.AfterQuery
         } else if ((next = part.match(RE_PUNCTUATION))) {
           token = TokenType.Punctuation
           state = State.AfterQuery
@@ -330,6 +401,25 @@ export const tokenizeLine = (line, lineState) => {
           throw new Error('no')
         }
         break
+      case State.AfterQueryName:
+        if ((next = part.match(RE_WHITESPACE))) {
+          token = TokenType.Whitespace
+          state = State.AfterQueryName
+        } else if ((next = part.match(RE_BLOCK_COMMENT_START))) {
+          stack.push(state)
+          token = TokenType.Comment
+          state = State.InsideBlockComment
+        } else if ((next = part.match(RE_QUERY_OPERATOR))) {
+          token = TokenType.KeywordOperator
+          state = State.AfterQuery
+        } else if ((next = part.match(RE_QUERY_IDENTIFIER))) {
+          token = TokenType.Variable
+          state = State.AfterQuery
+        } else {
+          state = State.AfterQuery
+          continue
+        }
+        break
       case State.AfterQueryWithRules:
         if ((next = part.match(RE_WHITESPACE))) {
           token = TokenType.Whitespace
@@ -341,6 +431,30 @@ export const tokenizeLine = (line, lineState) => {
           stack.push(state)
           token = TokenType.Comment
           state = State.InsideBlockComment
+        } else if ((next = part.match(RE_VARIABLE_NAME))) {
+          token = TokenType.Variable
+          state = State.AfterQueryWithRules
+        } else if ((next = part.match(RE_PSEUDO_SELECTOR))) {
+          token = TokenType.CssPseudoSelector
+          state = State.AfterQueryWithRules
+        } else if ((next = part.match(RE_QUERY_IDENTIFIER))) {
+          token = TokenType.Variable
+          state = State.AfterQueryWithRules
+        } else if ((next = part.match(RE_DOUBLE_QUOTE))) {
+          token = TokenType.Punctuation
+          state = State.InsideDoubleQuoteString
+          stack.push(State.AfterQueryWithRules)
+        } else if ((next = part.match(RE_SINGLE_QUOTE))) {
+          token = TokenType.Punctuation
+          state = State.InsideSingleQuoteString
+          stack.push(State.AfterQueryWithRules)
+        } else if ((next = part.match(RE_SEMICOLON))) {
+          token = TokenType.Punctuation
+          state = stack.pop() || State.TopLevelContent
+        } else if ((next = part.match(RE_ANYTHING))) {
+          next = [part[0]]
+          token = TokenType.Punctuation
+          state = State.AfterQueryWithRules
         } else {
           throw new Error('no')
         }
@@ -361,22 +475,27 @@ export const tokenizeLine = (line, lineState) => {
         if ((next = part.match(RE_WHITESPACE))) {
           token = TokenType.Whitespace
           state = State.InsideSelector
+        } else if ((next = part.match(RE_BLOCK_COMMENT_START))) {
+          token = TokenType.Comment
+          state = State.InsideBlockComment
+          stack.push(State.InsideSelector)
+        } else if ((next = part.match(RE_QUERY))) {
+          token = TokenType.Query
+          state = getAtRuleState(next[0])
+          stack.push(State.InsideSelector)
+        } else if (isNestedRuleStart(part)) {
+          stack.push(State.InsideSelector)
+          state = State.TopLevelContent
+          continue
         } else if ((next = part.match(RE_PROPERTY_NAME))) {
           token = TokenType.CssPropertyName
           state = State.AfterPropertyName
           if (next[0].startsWith('--')) {
             token = TokenType.Variable
           }
-        } else if ((next = part.match(RE_BLOCK_COMMENT_START))) {
-          token = TokenType.Comment
-          state = State.InsideBlockComment
-          stack.push(State.InsideSelector)
         } else if ((next = part.match(RE_STAR))) {
           token = TokenType.Punctuation
           state = State.InsideSelector
-        } else if ((next = part.match(RE_QUERY))) {
-          token = TokenType.Query
-          state = State.AfterQuery
         } else if ((next = part.match(RE_SEMICOLON))) {
           token = TokenType.Punctuation
           state = State.InsideSelector
@@ -487,13 +606,82 @@ export const tokenizeLine = (line, lineState) => {
           throw new Error('no')
         }
         break
+      case State.InsideUrl:
+        if ((next = part.match(RE_ROUND_OPEN))) {
+          token = TokenType.Punctuation
+          state = State.InsideUrl
+        } else if ((next = part.match(RE_ROUND_CLOSE))) {
+          token = TokenType.Punctuation
+          state = stack.pop() || State.TopLevelContent
+        } else if ((next = part.match(RE_WHITESPACE))) {
+          token = TokenType.Whitespace
+          state = State.InsideUrl
+        } else if ((next = part.match(RE_DOUBLE_QUOTE))) {
+          token = TokenType.Punctuation
+          state = State.InsideDoubleQuoteString
+          stack.push(State.InsideUrl)
+        } else if ((next = part.match(RE_SINGLE_QUOTE))) {
+          token = TokenType.Punctuation
+          state = State.InsideSingleQuoteString
+          stack.push(State.InsideUrl)
+        } else if ((next = part.match(RE_URL_CONTENT))) {
+          token = TokenType.CssPropertyValue
+          state = State.InsideUrl
+        } else if ((next = part.match(RE_ANYTHING))) {
+          next = [part[0]]
+          token = TokenType.Punctuation
+          state = State.InsideUrl
+        } else {
+          throw new Error('no')
+        }
+        break
       case State.InsideRound:
-        if ((next = part.match(RE_QUERY_CONTENT))) {
-          token = TokenType.Text
+        if ((next = part.match(RE_WHITESPACE))) {
+          token = TokenType.Whitespace
           state = State.InsideRound
         } else if ((next = part.match(RE_ROUND_CLOSE))) {
           token = TokenType.Punctuation
-          state = stack.pop()
+          state = stack.pop() || State.TopLevelContent
+        } else if ((next = part.match(RE_ROUND_OPEN))) {
+          token = TokenType.Punctuation
+          stack.push(State.InsideRound)
+          state = State.InsideRound
+        } else if ((next = part.match(RE_QUERY_PROPERTY_NAME))) {
+          token = next[0].startsWith('--')
+            ? TokenType.Variable
+            : TokenType.CssPropertyName
+          state = State.InsideRound
+        } else if ((next = part.match(RE_QUERY_OPERATOR))) {
+          token = TokenType.KeywordOperator
+          state = State.InsideRound
+        } else if ((next = part.match(RE_FUNCTION))) {
+          token = TokenType.FuntionName
+          state = State.InsideRound
+        } else if ((next = part.match(RE_VARIABLE_NAME))) {
+          token = TokenType.Variable
+          state = State.InsideRound
+        } else if ((next = part.match(RE_NUMERIC))) {
+          token = TokenType.Numeric
+          state = State.InsideRound
+        } else if ((next = part.match(RE_QUERY_IDENTIFIER))) {
+          token = TokenType.CssPropertyValue
+          state = State.InsideRound
+        } else if ((next = part.match(RE_DOUBLE_QUOTE))) {
+          token = TokenType.Punctuation
+          state = State.InsideDoubleQuoteString
+          stack.push(State.InsideRound)
+        } else if ((next = part.match(RE_SINGLE_QUOTE))) {
+          token = TokenType.Punctuation
+          state = State.InsideSingleQuoteString
+          stack.push(State.InsideRound)
+        } else if ((next = part.match(RE_BLOCK_COMMENT_START))) {
+          token = TokenType.Comment
+          stack.push(State.InsideRound)
+          state = State.InsideBlockComment
+        } else if ((next = part.match(RE_ANYTHING))) {
+          next = [part[0]]
+          token = TokenType.Punctuation
+          state = State.InsideRound
         } else {
           throw new Error('no')
         }
@@ -635,13 +823,18 @@ export const tokenizeLine = (line, lineState) => {
         } else if ((next = part.match(RE_SINGLE_QUOTE))) {
           token = TokenType.Punctuation
           state = State.InsideSingleQuoteString
+          stack.push(State.AfterQuery)
         } else if ((next = part.match(RE_DOUBLE_QUOTE))) {
           token = TokenType.Punctuation
           state = State.InsideDoubleQuoteString
-        } else if ((next = part.match(RE_FUNCTION))) {
-          stack.push(state)
+          stack.push(State.AfterQuery)
+        } else if ((next = part.match(RE_URL_FUNCTION))) {
           token = TokenType.FuntionName
-          state = State.AfterFunctionName
+          state = State.InsideUrl
+          stack.push(State.AfterQuery)
+        } else if ((next = part.match(RE_FUNCTION))) {
+          token = TokenType.FuntionName
+          state = State.AfterQuery
         } else if ((next = part.match(RE_BLOCK_COMMENT_START))) {
           stack.push(state)
           token = TokenType.Comment

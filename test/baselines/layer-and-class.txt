@@ -1,8 +1,8 @@
 CssAtRule
 Whitespace
-Text
+VariableName
 Punctuation
-Text
+CssPropertyValue
 Whitespace
 Punctuation
 NewLine

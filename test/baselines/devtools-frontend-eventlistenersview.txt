@@ -337,7 +337,10 @@ NewLine
 CssAtRule
 Whitespace
 Punctuation
-Text
+CssPropertyName
+Punctuation
+Whitespace
+CssPropertyValue
 Punctuation
 Whitespace
 Punctuation

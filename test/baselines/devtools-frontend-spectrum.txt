@@ -3881,7 +3881,7 @@ NewLine
 NewLine
 CssAtRule
 Whitespace
-Text
+VariableName
 Whitespace
 Punctuation
 NewLine
@@ -4231,7 +4231,10 @@ NewLine
 CssAtRule
 Whitespace
 Punctuation
-Text
+CssPropertyName
+Punctuation
+Whitespace
+CssPropertyValue
 Punctuation
 Whitespace
 Punctuation

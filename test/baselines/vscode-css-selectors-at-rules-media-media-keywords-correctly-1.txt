@@ -1,6 +1,10 @@
 CssAtRule
 Punctuation
-Text
+CssPropertyName
+Punctuation
+Whitespace
+Numeric
+CssPropertyValue
 Punctuation
 Whitespace
 Punctuation

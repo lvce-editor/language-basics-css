@@ -18,11 +18,11 @@ Punctuation
 Punctuation
 NewLine
 Whitespace
-CssPropertyName
+CssSelector
 Whitespace
 Punctuation
 Whitespace
-Unknown
+Punctuation
 Punctuation
 NewLine
 Whitespace

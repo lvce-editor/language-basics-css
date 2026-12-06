@@ -1,4 +1,8 @@
 CssAtRule
 Whitespace
-Text
-Text
+VariableName
+Punctuation
+Punctuation
+Punctuation
+Punctuation
+VariableName

@@ -1,0 +1,11 @@
+{
+  "artifacts": [
+    ["src", "extensions/builtin.language-basics-css/src"],
+    ["extension.json", "extensions/builtin.language-basics-css/extension.json"],
+    [
+      "languageConfiguration.json",
+      "extensions/builtin.language-basics-css/languageConfiguration.json"
+    ]
+  ],
+  "scripts": []
+}

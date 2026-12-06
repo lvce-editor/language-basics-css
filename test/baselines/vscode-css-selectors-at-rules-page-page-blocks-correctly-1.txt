@@ -1,7 +1,6 @@
 CssAtRule
 Whitespace
-Punctuation
-Text
+CssPseudoSelector
 Whitespace
 Punctuation
 Whitespace

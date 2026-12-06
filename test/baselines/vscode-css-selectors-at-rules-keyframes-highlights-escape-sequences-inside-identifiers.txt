@@ -1,4 +1,4 @@
 CssAtRule
 Whitespace
-Text
+VariableName
 Text

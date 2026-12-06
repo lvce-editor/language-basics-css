@@ -1,3 +1,6 @@
 CssAtRule
 Whitespace
-Text
+Punctuation
+String
+Punctuation
+Punctuation

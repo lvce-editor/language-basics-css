@@ -3,8 +3,9 @@ Whitespace
 CssSelector
 Punctuation
 Whitespace
-Unknown
 Punctuation
 Whitespace
-CssSelector
+Punctuation
+Whitespace
 Unknown
+Punctuation

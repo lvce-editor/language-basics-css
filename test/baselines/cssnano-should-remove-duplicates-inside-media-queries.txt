@@ -1,6 +1,6 @@
 CssAtRule
 Whitespace
-Text
+CssPropertyValue
 Punctuation
 CssSelector
 Punctuation
