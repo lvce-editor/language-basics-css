@@ -1,6 +1,6 @@
 CssAtRule
 Whitespace
-Text
+VariableName
 Whitespace
 Punctuation
 Punctuation

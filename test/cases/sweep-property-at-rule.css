@@ -1,0 +1,8 @@
+@property --rotate-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+.a {
+  rotate: var(--rotate-angle);
+}

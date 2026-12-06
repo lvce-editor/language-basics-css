@@ -5,9 +5,9 @@ Whitespace
 Punctuation
 CssAtRule
 Whitespace
-Text
+KeywordOperator
 Whitespace
-Text
+CssPropertyValue
 Whitespace
 Punctuation
 Whitespace

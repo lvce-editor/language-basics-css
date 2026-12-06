@@ -1,4 +1,4 @@
 CssAtRule
 Punctuation
-Text
+CssPropertyValue
 Punctuation

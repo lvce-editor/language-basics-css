@@ -3,7 +3,7 @@ Whitespace
 Punctuation
 Whitespace
 Punctuation
-Text
+CssPropertyValue
 Whitespace
 Punctuation
 Punctuation

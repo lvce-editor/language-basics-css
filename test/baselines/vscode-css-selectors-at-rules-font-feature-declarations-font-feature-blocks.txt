@@ -1,10 +1,10 @@
 CssAtRule
 Whitespace
-Text
+VariableName
 Whitespace
-Text
+VariableName
 Whitespace
-Text
+Punctuation
 Whitespace
 Punctuation
 Whitespace

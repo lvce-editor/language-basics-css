@@ -2,13 +2,13 @@ CssAtRule
 Comment
 Comment
 Comment
-Text
+VariableName
 Comment
 Comment
 Comment
-Text
+VariableName
 Comment
 Comment
 Comment
-Text
+Punctuation
 Punctuation

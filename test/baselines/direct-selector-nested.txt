@@ -3,7 +3,11 @@ Whitespace
 Punctuation
 NewLine
 Whitespace
-Unknown
+CssSelector
+Whitespace
+CssSelector
+Whitespace
+Punctuation
 NewLine
 Whitespace
 CssPropertyName

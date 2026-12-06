@@ -19,9 +19,9 @@ CssPropertyValue
 Punctuation
 NewLine
 Whitespace
-CssPropertyName
+CssSelector
 Whitespace
-Unknown
+Punctuation
 Punctuation
 NewLine
 Punctuation

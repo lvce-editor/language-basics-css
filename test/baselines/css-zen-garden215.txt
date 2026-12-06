@@ -126,11 +126,13 @@ Punctuation
 Punctuation
 NewLine
 NewLine
-CssAtRule
+KeywordImport
 Whitespace
-Text
+Function
 Punctuation
-Text
+Punctuation
+String
+Punctuation
 Punctuation
 Punctuation
 NewLine
@@ -970,7 +972,7 @@ Punctuation
 NewLine
 CssAtRule
 Whitespace
-Text
+VariableName
 Whitespace
 Punctuation
 NewLine
@@ -1104,7 +1106,7 @@ Punctuation
 NewLine
 CssAtRule
 Whitespace
-Text
+VariableName
 Whitespace
 Punctuation
 NewLine
@@ -1238,7 +1240,7 @@ Punctuation
 NewLine
 CssAtRule
 Whitespace
-Text
+VariableName
 Whitespace
 Punctuation
 NewLine
@@ -1372,7 +1374,7 @@ Punctuation
 NewLine
 CssAtRule
 Whitespace
-Text
+VariableName
 Whitespace
 Punctuation
 NewLine
@@ -1506,7 +1508,7 @@ Punctuation
 NewLine
 CssAtRule
 Whitespace
-Text
+VariableName
 Whitespace
 Punctuation
 NewLine
@@ -1640,7 +1642,7 @@ Punctuation
 NewLine
 CssAtRule
 Whitespace
-Text
+VariableName
 Whitespace
 Punctuation
 NewLine
@@ -1680,7 +1682,7 @@ Punctuation
 NewLine
 CssAtRule
 Whitespace
-Text
+VariableName
 Whitespace
 Punctuation
 NewLine
@@ -1720,7 +1722,7 @@ Punctuation
 NewLine
 CssAtRule
 Whitespace
-Text
+VariableName
 Whitespace
 Punctuation
 NewLine
@@ -1760,7 +1762,7 @@ Punctuation
 NewLine
 CssAtRule
 Whitespace
-Text
+VariableName
 Whitespace
 Punctuation
 NewLine
@@ -1800,7 +1802,7 @@ Punctuation
 NewLine
 CssAtRule
 Whitespace
-Text
+VariableName
 Whitespace
 Punctuation
 NewLine
@@ -1840,7 +1842,7 @@ Punctuation
 NewLine
 CssAtRule
 Whitespace
-Text
+VariableName
 Whitespace
 Punctuation
 NewLine
@@ -1880,7 +1882,7 @@ Punctuation
 NewLine
 CssAtRule
 Whitespace
-Text
+VariableName
 Whitespace
 Punctuation
 NewLine
@@ -1920,7 +1922,7 @@ Punctuation
 NewLine
 CssAtRule
 Whitespace
-Text
+VariableName
 Whitespace
 Punctuation
 NewLine
@@ -1960,7 +1962,7 @@ Punctuation
 NewLine
 CssAtRule
 Whitespace
-Text
+VariableName
 Whitespace
 Punctuation
 NewLine
@@ -2000,7 +2002,7 @@ Punctuation
 NewLine
 CssAtRule
 Whitespace
-Text
+VariableName
 Whitespace
 Punctuation
 NewLine
@@ -4443,7 +4445,11 @@ NewLine
 CssAtRule
 Whitespace
 Punctuation
-Text
+CssPropertyName
+Punctuation
+Whitespace
+Numeric
+CssPropertyValue
 Punctuation
 Whitespace
 Punctuation
@@ -5089,7 +5095,11 @@ NewLine
 CssAtRule
 Whitespace
 Punctuation
-Text
+CssPropertyName
+Punctuation
+Whitespace
+Numeric
+CssPropertyValue
 Punctuation
 Whitespace
 Punctuation
@@ -5191,7 +5201,11 @@ NewLine
 CssAtRule
 Whitespace
 Punctuation
-Text
+CssPropertyName
+Punctuation
+Whitespace
+Numeric
+CssPropertyValue
 Punctuation
 Whitespace
 Punctuation
@@ -5900,7 +5914,11 @@ NewLine
 CssAtRule
 Whitespace
 Punctuation
-Text
+CssPropertyName
+Punctuation
+Whitespace
+Numeric
+CssPropertyValue
 Punctuation
 Whitespace
 Punctuation

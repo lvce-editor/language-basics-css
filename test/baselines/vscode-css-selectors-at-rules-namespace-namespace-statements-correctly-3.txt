@@ -1,7 +1,9 @@
 CssAtRule
 Whitespace
-Text
+Function
 Punctuation
-Text
+Punctuation
+String
+Punctuation
 Punctuation
 Punctuation

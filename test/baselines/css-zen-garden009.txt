@@ -1786,7 +1786,7 @@ Whitespace
 NewLine
 CssAtRule
 Whitespace
-Text
+CssPropertyValue
 Whitespace
 Punctuation
 NewLine

@@ -6,7 +6,7 @@ CssPropertyValue
 Punctuation
 CssAtRule
 Whitespace
-Text
+CssPropertyValue
 Punctuation
 CssSelector
 Punctuation

@@ -2,7 +2,12 @@ Whitespace
 CssAtRule
 Whitespace
 Punctuation
-Text
+CssPropertyName
+Punctuation
+Whitespace
+Function
+Punctuation
+CssPropertyValue
 Punctuation
 Punctuation
 Whitespace

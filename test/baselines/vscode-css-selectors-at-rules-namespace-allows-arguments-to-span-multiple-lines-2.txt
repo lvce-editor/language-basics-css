@@ -3,12 +3,14 @@ CssAtRule
 NewLine
 NewLine
 Whitespace
-Text
+CssPropertyValue
 NewLine
 NewLine
 Whitespace
-Text
+Function
 Punctuation
-Text
+Punctuation
+String
+Punctuation
 Punctuation
 Punctuation

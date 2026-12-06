@@ -1,10 +1,10 @@
 CssAtRule
 Whitespace
-Text
+VariableName
 Whitespace
-Text
+VariableName
 Whitespace
-Text
+Punctuation
 Whitespace
 Punctuation
 NewLine
@@ -14,11 +14,11 @@ Comment
 NewLine
 Comment
 Comment
-CssSelector
+CssPropertyName
 Punctuation
 Comment
 Comment
-CssSelector
+Numeric
 Punctuation
 Comment
 Comment

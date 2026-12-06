@@ -8,8 +8,7 @@ Comment
 Comment
 NewLine
 Whitespace
-Punctuation
-CssPropertyName
+CssSelectorClass
 Whitespace
 Punctuation
 Whitespace

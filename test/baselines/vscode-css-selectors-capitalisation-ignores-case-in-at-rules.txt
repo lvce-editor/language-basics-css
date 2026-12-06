@@ -11,7 +11,11 @@ NewLine
 CssAtRule
 Whitespace
 Punctuation
-Text
+CssPropertyName
+Punctuation
+Whitespace
+Numeric
+CssPropertyValue
 Punctuation
 Punctuation
 Whitespace
@@ -19,8 +23,7 @@ Punctuation
 NewLine
 CssAtRule
 Whitespace
-Punctuation
-Text
+CssPseudoSelector
 Whitespace
 Punctuation
 Whitespace

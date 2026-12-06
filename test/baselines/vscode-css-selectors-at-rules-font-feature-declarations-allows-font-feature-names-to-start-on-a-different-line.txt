@@ -1,9 +1,9 @@
 CssAtRule
 NewLine
-Text
+VariableName
 Whitespace
-Text
+VariableName
 Whitespace
-Text
+Punctuation
 NewLine
 Punctuation

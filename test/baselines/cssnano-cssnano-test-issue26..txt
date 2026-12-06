@@ -1,6 +1,6 @@
 CssAtRule
 Whitespace
-Text
+CssPropertyValue
 Whitespace
 Punctuation
 NewLine
@@ -31,7 +31,7 @@ NewLine
 NewLine
 CssAtRule
 Whitespace
-Text
+CssPropertyValue
 Whitespace
 Punctuation
 NewLine

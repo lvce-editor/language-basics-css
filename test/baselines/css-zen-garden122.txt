@@ -903,13 +903,13 @@ Comment
 NewLine
 CssAtRule
 Whitespace
-Text
+CssPropertyValue
 Punctuation
 Whitespace
-Text
+CssPropertyValue
 Punctuation
 Whitespace
-Text
+CssPropertyValue
 Punctuation
 NewLine
 CssSelectorClass
@@ -1648,7 +1648,7 @@ Comment
 NewLine
 CssAtRule
 Whitespace
-Text
+CssPropertyValue
 Punctuation
 NewLine
 CssSelector

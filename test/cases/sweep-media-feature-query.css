@@ -1,0 +1,10 @@
+@media (prefers-color-scheme: light) and (max-width: 600px) {
+  .monaco-workbench {
+    color: red;
+  }
+}
+@media screen and (min-resolution: 2dppx), print {
+  .a {
+    color: blue;
+  }
+}

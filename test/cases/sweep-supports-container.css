@@ -1,0 +1,10 @@
+@supports not (display: grid) {
+  .a {
+    float: left;
+  }
+}
+@container sidebar (min-width: 400px) {
+  .b {
+    display: grid;
+  }
+}
