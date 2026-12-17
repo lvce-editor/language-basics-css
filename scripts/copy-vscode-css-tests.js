@@ -14,15 +14,9 @@ const simplifyPrefix = (testName) => {
     .replaceAll('css-grammar-', '')
     .replaceAll('tokenises', 'tokenizes')
     .replaceAll('tokenizes', '')
-    .replaceAll(
-      'attribute-selectors-attribute-selectors',
-      'attribute-selectors',
-    )
+    .replaceAll('attribute-selectors-attribute-selectors', 'attribute-selectors')
     .replaceAll('comments-comments', 'comments')
-    .replaceAll(
-      'class-selectors-class-selectors',
-      'class-selectors-class-selectors',
-    )
+    .replaceAll('class-selectors-class-selectors', 'class-selectors-class-selectors')
     .replaceAll('import-import', 'import')
     .replaceAll('id-selectors-id-selectors', 'id-selectors')
     .replaceAll('transforms-transform', 'transform')
@@ -186,10 +180,7 @@ const parseFile = (content) => {
           testNameStack.push(getIt(line))
           innerCount = 1
           state = 'top'
-        } else if (
-          trimmedLine.includes(`grammar.tokenizeLines '''`) ||
-          trimmedLine.includes(`grammar.tokenizeLines """`)
-        ) {
+        } else if (trimmedLine.includes(`grammar.tokenizeLines '''`) || trimmedLine.includes(`grammar.tokenizeLines """`)) {
           state = 'inside-tokenize-lines'
         } else if (
           trimmedLine.includes(`grammar.tokenizeLine `) ||
@@ -214,10 +205,7 @@ const parseFile = (content) => {
       case 'inside-tokenize-lines':
         if (trimmedLine === '"""' || trimmedLine === `'''`) {
           const name = getTestName(testNameStack, innerCount)
-          const content = getTokenizeLinesContent(
-            testLines,
-            testNameStack.length,
-          )
+          const content = getTokenizeLinesContent(testLines, testNameStack.length)
           testLines = []
           tests.push({
             testName: name,
@@ -236,10 +224,7 @@ const parseFile = (content) => {
   for (let i = 0; i < tests.length; i++) {
     const test = tests[i]
     const next = tests[i + 1]
-    if (
-      i === tests.length - 1 ||
-      (test.testName.endsWith('-1') && !next.testName.endsWith('-2'))
-    ) {
+    if (i === tests.length - 1 || (test.testName.endsWith('-1') && !next.testName.endsWith('-2'))) {
       test.testName = test.testName.slice(0, -2)
     }
   }

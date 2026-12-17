@@ -10,16 +10,7 @@ const REPO = 'https://github.com/ChromeDevTools/devtools-frontend'
 const COMMIT = 'cba3d1f0b8f005be884136dd1015c455789ec590'
 
 const getTestName = (baseName) => {
-  return (
-    'devtools-frontend-' +
-    baseName
-      .toLowerCase()
-      .trim()
-      .replaceAll(' ', '-')
-      .replaceAll('/', '-')
-      .replaceAll(',', '')
-      .replaceAll('_', '-')
-  )
+  return 'devtools-frontend-' + baseName.toLowerCase().trim().replaceAll(' ', '-').replaceAll('/', '-').replaceAll(',', '').replaceAll('_', '-')
 }
 
 const getTestContent = (content, filePath) => {
@@ -88,11 +79,7 @@ const main = async () => {
   process.chdir(`${root}/.tmp/devtools-frontend`)
   await execaCommand(`git checkout ${COMMIT}`)
   process.chdir(root)
-  await cp(
-    `${root}/.tmp/devtools-frontend/front_end`,
-    `${root}/.tmp/devtools-frontend-cases`,
-    { recursive: true },
-  )
+  await cp(`${root}/.tmp/devtools-frontend/front_end`, `${root}/.tmp/devtools-frontend-cases`, { recursive: true })
   const allTests = await getAllTests(`${root}/.tmp/devtools-frontend-cases`)
   await writeTestFiles(allTests)
 }

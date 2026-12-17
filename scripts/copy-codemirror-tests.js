@@ -10,17 +10,7 @@ const REPO = 'https://github.com/lezer-parser/css'
 const COMMIT = '790568c968a660a94bf0fbd97a86c66da1c529e5'
 
 const getTestName = (line) => {
-  return (
-    'codemirror-' +
-    line
-      .toLowerCase()
-      .slice(1)
-      .trim()
-      .replaceAll(' ', '-')
-      .replaceAll('/', '-')
-      .replaceAll(',', '')
-      .replaceAll('_', '-')
-  )
+  return 'codemirror-' + line.toLowerCase().slice(1).trim().replaceAll(' ', '-').replaceAll('/', '-').replaceAll(',', '').replaceAll('_', '-')
 }
 
 const getTestContent = (lines) => {
@@ -85,11 +75,7 @@ const main = async () => {
   process.chdir(`${root}/.tmp/code-mirror-css`)
   await execaCommand(`git checkout ${COMMIT}`)
   process.chdir(root)
-  await cp(
-    `${root}/.tmp/code-mirror-css/test`,
-    `${root}/.tmp/code-mirror-cases`,
-    { recursive: true },
-  )
+  await cp(`${root}/.tmp/code-mirror-css/test`, `${root}/.tmp/code-mirror-cases`, { recursive: true })
   await rm(`${root}/.tmp/code-mirror-cases/test-css.js`)
   const allTests = await getAllTests(`${root}/.tmp/code-mirror-cases`)
   await writeTestFiles(allTests)
