@@ -12,15 +12,7 @@ const COMMIT = 'f57678e29ba7a9b7b2c1c5862bc9d4fd5b03d240'
 
 const getTestName = (line) => {
   return (
-    'tailwind-' +
-    line
-      .toLowerCase()
-      .trim()
-      .replaceAll(' ', '-')
-      .replaceAll('/', '-')
-      .replaceAll(',', '')
-      .replaceAll('_', '-')
-      .replaceAll('.css', '')
+    'tailwind-' + line.toLowerCase().trim().replaceAll(' ', '-').replaceAll('/', '-').replaceAll(',', '').replaceAll('_', '-').replaceAll('.css', '')
   )
 }
 

@@ -10,13 +10,7 @@ const REPO = 'https://github.com/sindresorhus/github-markdown-css'
 const COMMIT = '5ec832f378e36706bc1af26c65d5f0655ab33ef4'
 
 const getTestName = (baseName) => {
-  return baseName
-    .toLowerCase()
-    .trim()
-    .replaceAll(' ', '-')
-    .replaceAll('/', '-')
-    .replaceAll(',', '')
-    .replaceAll('_', '-')
+  return baseName.toLowerCase().trim().replaceAll(' ', '-').replaceAll('/', '-').replaceAll(',', '').replaceAll('_', '-')
 }
 
 const getAllTests = async (folder) => {

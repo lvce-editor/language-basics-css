@@ -46,18 +46,12 @@ const parseProcessCssFile = (content, filePath) => {
     const trimmedLine = line.trim()
     switch (state) {
       case 'top':
-        if (
-          trimmedLine.startsWith(`test('`) &&
-          trimmedLine.endsWith(`', () => {`)
-        ) {
+        if (trimmedLine.startsWith(`test('`) && trimmedLine.endsWith(`', () => {`)) {
           testName = getTestName(line.slice(6, -6))
           state = 'inside-test'
         } else if (trimmedLine.startsWith('test(')) {
           state = 'after-keyword-test'
-        } else if (
-          trimmedLine.startsWith(`const fixture = \``) ||
-          trimmedLine.startsWith(`const css = \``)
-        ) {
+        } else if (trimmedLine.startsWith(`const fixture = \``) || trimmedLine.startsWith(`const css = \``)) {
           state = 'after-const-fixture'
         } else {
           // ignore
@@ -70,10 +64,7 @@ const parseProcessCssFile = (content, filePath) => {
         }
         break
       case 'inside-test':
-        if (
-          trimmedLine.startsWith(`const fixture = \``) ||
-          trimmedLine.startsWith(`const css = \``)
-        ) {
+        if (trimmedLine.startsWith(`const fixture = \``) || trimmedLine.startsWith(`const css = \``)) {
           state = 'after-const-fixture'
         } else if (trimmedLine === 'processCss(') {
           state = 'after-process-css'

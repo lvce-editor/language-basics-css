@@ -1,13 +1,6 @@
 export const name = 'viewlet.editor-css-property-at-rule'
 
-export const test = async ({
-  expect,
-  FileSystem,
-  Locator,
-  Main,
-  Settings,
-  Workspace,
-}): Promise<void> => {
+export const test = async ({ expect, FileSystem, Locator, Main, Settings, Workspace }): Promise<void> => {
   const tmpDir = await FileSystem.getTmpDir()
   const filePath = `${tmpDir}/property.css`
   await FileSystem.writeFile(
@@ -22,16 +15,8 @@ export const test = async ({
   await Workspace.setUri(tmpDir)
   await Main.openUri(filePath)
 
-  await expect(
-    Locator('.Token.VariableName', { hasText: '--rotate-angle' }),
-  ).toHaveText('--rotate-angle')
-  await expect(
-    Locator('.Token.CssPropertyName', { hasText: 'syntax' }),
-  ).toHaveText('syntax')
-  await expect(Locator('.Token.String', { hasText: '<angle>' })).toHaveText(
-    '<angle>',
-  )
-  await expect(
-    Locator('.Token.CssPropertyName', { hasText: 'inherits' }),
-  ).toHaveText('inherits')
+  await expect(Locator('.Token.VariableName', { hasText: '--rotate-angle' })).toHaveText('--rotate-angle')
+  await expect(Locator('.Token.CssPropertyName', { hasText: 'syntax' })).toHaveText('syntax')
+  await expect(Locator('.Token.String', { hasText: '<angle>' })).toHaveText('<angle>')
+  await expect(Locator('.Token.CssPropertyName', { hasText: 'inherits' })).toHaveText('inherits')
 }

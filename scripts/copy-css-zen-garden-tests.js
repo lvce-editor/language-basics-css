@@ -10,16 +10,7 @@ const REPO = 'https://github.com/mezzoblue/csszengarden.com'
 const COMMIT = '8fe96436d38d8cda210711775824b6a3069cc29f'
 
 const getTestName = (baseName) => {
-  return (
-    'css-zen-garden' +
-    baseName
-      .toLowerCase()
-      .trim()
-      .replaceAll(' ', '-')
-      .replaceAll('/', '-')
-      .replaceAll(',', '')
-      .replaceAll('_', '-')
-  )
+  return 'css-zen-garden' + baseName.toLowerCase().trim().replaceAll(' ', '-').replaceAll('/', '-').replaceAll(',', '').replaceAll('_', '-')
 }
 
 const getAllTests = async (folder) => {
@@ -29,12 +20,7 @@ const getAllTests = async (folder) => {
     if (!dirent.endsWith('.css')) {
       continue
     }
-    if (
-      dirent.endsWith('-de.css') ||
-      dirent.endsWith('-fr.css') ||
-      dirent.endsWith('-jp.css') ||
-      dirent.endsWith('-zh.css')
-    ) {
+    if (dirent.endsWith('-de.css') || dirent.endsWith('-fr.css') || dirent.endsWith('-jp.css') || dirent.endsWith('-zh.css')) {
       continue
     }
     const filePath = `${folder}/${dirent}`

@@ -1,13 +1,6 @@
 export const name = 'viewlet.editor-css-keyframes-name'
 
-export const test = async ({
-  expect,
-  FileSystem,
-  Locator,
-  Main,
-  Settings,
-  Workspace,
-}): Promise<void> => {
+export const test = async ({ expect, FileSystem, Locator, Main, Settings, Workspace }): Promise<void> => {
   const tmpDir = await FileSystem.getTmpDir()
   const filePath = `${tmpDir}/keyframes.css`
   await FileSystem.writeFile(
@@ -23,13 +16,7 @@ export const test = async ({
   await Workspace.setUri(tmpDir)
   await Main.openUri(filePath)
 
-  await expect(
-    Locator('.Token.CssAtRule', { hasText: '@keyframes' }),
-  ).toHaveText('@keyframes')
-  await expect(
-    Locator('.Token.VariableName', { hasText: 'fadeOutBackground' }),
-  ).toHaveText('fadeOutBackground')
-  await expect(Locator('.Token.CssSelector', { hasText: 'from' })).toHaveText(
-    'from',
-  )
+  await expect(Locator('.Token.CssAtRule', { hasText: '@keyframes' })).toHaveText('@keyframes')
+  await expect(Locator('.Token.VariableName', { hasText: 'fadeOutBackground' })).toHaveText('fadeOutBackground')
+  await expect(Locator('.Token.CssSelector', { hasText: 'from' })).toHaveText('from')
 }

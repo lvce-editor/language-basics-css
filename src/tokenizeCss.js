@@ -647,9 +647,7 @@ export const tokenizeLine = (line, lineState) => {
           stack.push(State.InsideRound)
           state = State.InsideRound
         } else if ((next = part.match(RE_QUERY_PROPERTY_NAME))) {
-          token = next[0].startsWith('--')
-            ? TokenType.Variable
-            : TokenType.CssPropertyName
+          token = next[0].startsWith('--') ? TokenType.Variable : TokenType.CssPropertyName
           state = State.InsideRound
         } else if ((next = part.match(RE_QUERY_OPERATOR))) {
           token = TokenType.KeywordOperator
