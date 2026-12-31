@@ -1,0 +1,28 @@
+.card {
+  .title {
+    color: red;
+  }
+  &:hover {
+    color: blue;
+  }
+  a:hover {
+    text-decoration: none;
+  }
+  .a .b {
+    margin: 0;
+  }
+  .x,
+  .y {
+    padding: 0;
+  }
+  .inner {
+    .deep {
+      color: green;
+    }
+    color: pink;
+  }
+  color: black;
+}
+.after {
+  color: white;
+}
